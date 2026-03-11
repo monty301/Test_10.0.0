@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional MCQ Quiz App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="quiz-card" id="start-screen">
+        <h1>MCQ Quiz Challenge</h1>
+        <p class="subtitle">Upload your question bank and test your knowledge.</p>
+
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter your name" maxlength="40" />
+        </div>
+
+        <div class="field-group">
+          <label for="question-file">Question Bank (.txt or .csv)</label>
+          <input id="question-file" type="file" accept=".txt,.csv" />
+          <small class="hint">Use blocks of 5 lines: 1 question + 4 options. Mark correct option with *</small>
+        </div>
+
+        <div id="parse-status" class="status"></div>
+        <button id="start-btn" class="btn primary">Start Quiz</button>
+      </section>
+
+      <section class="quiz-card hidden" id="quiz-screen">
+        <div class="quiz-top-bar">
+          <div class="progress-info">
+            <span id="progress-text">Question 1 of 1</span>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div id="timer" class="timer">15:00</div>
+        </div>
+
+        <article id="question-container" class="question-container fade-enter">
+          <h2 id="question-text"></h2>
+          <form id="options-form" class="options-list"></form>
+        </article>
+      </section>
+
+      <section class="quiz-card hidden" id="result-screen">
+        <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+        <h2 id="result-title">Quiz Completed</h2>
+        <p id="result-message"></p>
+
+        <div class="score-grid">
+          <div><strong>Username:</strong> <span id="res-username"></span></div>
+          <div><strong>Total Questions:</strong> <span id="res-total"></span></div>
+          <div><strong>Correct Answers:</strong> <span id="res-correct"></span></div>
+          <div><strong>Incorrect Answers:</strong> <span id="res-incorrect"></span></div>
+          <div><strong>Percentage Score:</strong> <span id="res-percent"></span></div>
+          <div><strong>Result:</strong> <span id="res-status"></span></div>
+        </div>
+
+        <div class="circle-wrap">
+          <svg class="progress-ring" width="110" height="110">
+            <circle class="ring-bg" cx="55" cy="55" r="45" />
+            <circle class="ring-fill" cx="55" cy="55" r="45" id="ring-fill" />
+          </svg>
+          <span id="circle-percent">0%</span>
+        </div>
+
+        <div class="action-group">
+          <button id="view-report-btn" class="btn secondary">View Detailed Report</button>
+          <button id="download-pdf-btn" class="btn secondary">Download PDF Report</button>
+          <button id="restart-btn" class="btn primary">Restart Quiz</button>
+        </div>
+
+        <div id="report-section" class="report hidden"></div>
+      </section>
+    </main>
+  </body>
+</html>
